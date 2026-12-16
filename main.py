@@ -6,12 +6,15 @@ import operator
 app = Flask(__name__)
 
 # MySQL connection
+import os
+import mysql.connector
+
 def get_db_connection():
     return mysql.connector.connect(
-        host="Localhost",
-        user="root",
-        password="UDAY_ROOT",
-        database="calcultors_db"
+        host=os.environ.get("DB_HOST", "localhost"),
+        user=os.environ.get("DB_USER", "root"),
+        password=os.environ.get("UDAY_ROOT"),
+        database=os.environ.get("DB_NAME", "calculators_db")
     )
 
 # Safe mathematical calculation
