@@ -1,32 +1,97 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Calculation History</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e8edf3;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        th {
+            background: #222;
+            color: white;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #0879d1;
+            text-decoration: none;
+        }
+    </style>
 </head>
+
 <body>
 
-    <h2>Calculation History</h2>
+    <div class="container">
 
-    <table border="1" cellpadding="10">
-        <tr>
-            <th>ID</th>
-            <th>Expression</th>
-            <th>Result</th>
-            <th>Date</th>
-        </tr>
+        <h2>Calculation History</h2>
 
-        {% for row in records %}
-        <tr>
-            <td>{{ row[0] }}</td>
-            <td>{{ row[1] }}</td>
-            <td>{{ row[2] }}</td>
-            <td>{{ row[3] }}</td>
-        </tr>
-        {% endfor %}
-    </table>
+        <table>
 
-    <br>
-    <a href="/">Back to Calculator</a>
+            <tr>
+                <th>ID</th>
+                <th>Expression</th>
+                <th>Result</th>
+                <th>Date</th>
+            </tr>
+
+            {% for row in records %}
+
+            <tr>
+                <td>{{ row[0] }}</td>
+                <td>{{ row[1] }}</td>
+                <td>{{ row[2] }}</td>
+                <td>{{ row[3] }}</td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="4">No calculations found.</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        <a href="/">Back to Calculator</a>
+
+    </div>
 
 </body>
 </html>
